@@ -9,5 +9,33 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-200725-C407-InfinitelyManyFactorialPrimes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "f5ace75650cb636fef9ac764740e213f6fefa4caf438c77504ae78e1ab24010d",
+      "source": {
+        "revision": "749c5ba8ba5d2155dbaae16407e6514eba8cafb3",
+        "path": "README.md",
+        "sha256": "ded0c16ccbacb04f4b615a94ac879c77473e0218503b16a11e427d481e67c042",
+        "authors": [
+          "Derek Steinkamp"
+        ],
+        "locator": "Formal Conjectures issue 4754, section “What is the conjecture,” especially the paragraph specifying the combined conjecture. The companion Lean module records the definition and the infinitude statement.",
+        "prior_credit": "Derek Steinkamp stated the combined question in the source issue and formalized the target. Wikipedia had already recorded the combined conjecture. The first proposer and proposal year are unknown. Harvey Dubner gave a heuristic for the plus form. Chris K. Caldwell and Yves Gallot extended the finite searches and gave heuristic estimates. Apoloniusz Tyszka gave conditional implications for the individual forms."
+      },
+      "reading": {
+        "en": {
+          "statement": "Are there infinitely many distinct primes $p$ such that $p=n!+1$ or $p=n!-1$ for some nonnegative integer $n$?",
+          "title": "Are There Infinitely Many Factorial Primes?",
+          "value": "The target fixes what is counted as a factorial prime and asks for infinitude of the set containing both forms. A proof certifies infinitely many distinct values, and a disproof establishes finiteness of that set."
+        },
+        "zh": {
+          "statement": "是否存在无穷多个不同的素数 $p$，使得对某个非负整数 $n$，有 $p=n!+1$ 或 $p=n!-1$？",
+          "title": "阶乘素数是否有无穷多个",
+          "value": "形式化给出阶乘素数的精确定义，并把两种形式纳入同一集合。证明将确立存在无穷多个不同的值，否证将确立该集合有限。"
+        }
+      }
+    }
+  }
 }
