@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Are there infinitely many distinct primes $p$ such that $p=n!+1$ or $p=n!-1$ for some nonnegative integer $n$?",
+      "id": "infinitude",
+      "lean_fragment": "Set.Infinite {p : ℕ | Nat.Prime p ∧ ∃ n : ℕ, p = Nat.factorial n + 1 ∨ Nat.factorial n = p + 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A prime is a positive integer greater than $1$ that has exactly two positive divisors.",
+      "id": "prime",
+      "lean_fragment": "Nat.Prime p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对某个非负整数 $n$，有 $p=n!+1$ 或 $p=n!-1$",
+      "id": "natural-witness",
+      "lean_fragment": "∃ n : ℕ, p = Nat.factorial n + 1 ∨ Nat.factorial n = p + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The factorial is $n!=1\\cdot 2\\cdots n$ for $n\\ge 1$, with $0!=1$.",
+      "id": "factorial",
+      "lean_fragment": "Nat.factorial n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$p=n!+1$",
+      "id": "plus-one",
+      "lean_fragment": "p = Nat.factorial n + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$p=n!-1$",
+      "id": "minus-one",
+      "lean_fragment": "Nat.factorial n = p + 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9c37ef959fa97e481752396048908248f621f823",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target counts distinct prime values from the two forms in one set. A proof establishes that the set is infinite. A disproof establishes that the set is finite.",
+      "credit": "Derek Steinkamp recorded and formalized the combined conjecture for Formal Conjectures. The November 2025 Wikipedia revision already records it. The first proposer and year are unknown. Harvey Dubner gave a heuristic for the plus form, Chris K. Caldwell and Yves Gallot extended the finite searches and gave heuristic estimates, and Apoloniusz Tyszka established conditional results for the individual forms.",
+      "motivation": "A factorial is divisible by every positive integer up to its index. Adding or subtracting one avoids those small divisors, which makes factorial neighbors natural candidates for prime searches. The conjecture asks whether these searches can keep yielding distinct primes indefinitely.",
+      "statement": "Are there infinitely many distinct primes $p$ such that $p=n!+1$ or $p=n!-1$ for some nonnegative integer $n$?",
+      "title": "Are There Infinitely Many Factorial Primes?"
+    },
+    "zh": {
+      "contribution": "Lean 目标用同一个集合记录两种形式产生的不同素数值。证明将确立该集合无穷，否证将确立该集合有限。",
+      "credit": "德里克·斯坦坎普在 Formal Conjectures 记录并形式化了合并猜想。维基百科的二零二五年十一月版本已记载这一猜想，最早提出者和年份仍待考。哈维·杜布纳给出加一型的启发式估计，克里斯·考德威尔和伊夫·加洛扩大了有限搜索并给出启发式估计，阿波洛纽什·蒂什卡给出针对单支的条件性结果。",
+      "motivation": "阶乘能被从一到其指标的每个正整数整除。阶乘加一或减一后避开了这些小因数，因此适合用来寻找素数。这个猜想问，两种形式合起来能否不断产生新的素数。",
+      "statement": "是否存在无穷多个不同的素数 $p$，使得对某个非负整数 $n$，有 $p=n!+1$ 或 $p=n!-1$？",
+      "title": "阶乘素数是否有无穷多个"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-200725-C407-InfinitelyManyFactorialPrimes",
+  "review_scope": {
+    "boundary_cases": "零和一的阶乘都等于一，加一都得到素数二，集合只计一次。减一候选在这两个指标处都是零，由素性排除。指标二的减一候选是一，也被排除。两种语言都明写零的阶乘。",
+    "correspondence": {
+      "conclusion": "整个自然数集合由满足条件的素数值组成，`Set.Infinite` 断言该集合无穷。证明这一闭合命题回答有无穷多个，证明其否定回答该集合有限。",
+      "correspondence": "展开上游 `IsFactorialPrime` 后，`p.Prime` 与 `Nat.Prime p` 是同一谓词，`n.factorial` 与 `Nat.factorial n` 是同一函数。其余绑定、算式、合取、析取和集合无穷性逐项相同。中英文题面都让每个计入的素数各有一个非负指标见证。",
+      "definitions": "在自然数上使用 Mathlib 的 `Nat.Prime` 和 `Nat.factorial`。原声明的 `IsFactorialPrime p` 展开为素性与一个自然数阶乘见证的合取。对两个符号使用析取，减一支写成阶乘等于素数加一。",
+      "hypotheses": "素性和阶乘关系是集合成员条件。见证指标可以是任意自然数。原题和冻结命题都没有外部猜想、额外变量、固定指标或搜索上界作为前提。",
+      "reviewer": "site-review-xMQ-f-kV6wfpqD3AyQIiPnfT12OgDck8ypaLKLuho-g",
+      "scope": "肯定方向可由任一分支的无穷性推出，也可直接证明并集无穷。否定方向等价于两支分别有限，因为有限集的并集有限，有限集的子集有限。单支有限、有限搜索、个别素数以及条件性蕴涵均无法单独判定完整原问。",
+      "source_statement": "Formal Conjectures 第 4754 号议题在“What is the conjecture”一节定义阶乘素数，并明确提出两种形式合计的无穷性。固定上游第 35 至 53 行给出同一成员条件与 `infinitely_many_factorial_primes` 声明。题库条目 1103-028 固定到该文件。"
+    },
+    "dependencies": "冻结文件直接导入 Mathlib 并定义一个闭合 `Prop`。原题的上游声明用于比对，候选定义未调用带 `sorry` 的上游猜想，也没有调用文献中的条件性假设。",
+    "domains": "被计数的值和见证指标都在自然数中。正整数的学术定义移到自然数上由 `Nat.Prime` 自动给出大于一的限制。见证允许零。",
+    "nonvacuity": "上游第 39 至 47 行给出两个实际成员。三的阶乘加一得到七，四的阶乘减一得到二十三。自然数中的素性和有限例子只能表明成员条件确有实例。",
+    "preparer": "site-publication-9c37ef959fa97e481752396048908248f621f823",
+    "reviewer": "site-review-xMQ-f-kV6wfpqD3AyQIiPnfT12OgDck8ypaLKLuho-g",
+    "source_sha256": "c13c4a51c440a164c9fdeb200981d51edc1bd33e45990d19e186e4c0230186e4",
+    "target_digest": "f5ace75650cb636fef9ac764740e213f6fefa4caf438c77504ae78e1ab24010d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Derek Steinkamp"
+    ],
+    "locator": "Formal Conjectures issue 4754, section “What is the conjecture,” especially the paragraph specifying the combined conjecture. The companion Lean module records the definition and the infinitude statement.",
+    "path": "README.md",
+    "prior_credit": "Derek Steinkamp stated the combined question in the source issue and formalized the target. Wikipedia had already recorded the combined conjecture. The first proposer and proposal year are unknown. Harvey Dubner gave a heuristic for the plus form. Chris K. Caldwell and Yves Gallot extended the finite searches and gave heuristic estimates. Apoloniusz Tyszka gave conditional implications for the individual forms.",
+    "revision": "9c37ef959fa97e481752396048908248f621f823",
+    "sha256": "c13c4a51c440a164c9fdeb200981d51edc1bd33e45990d19e186e4c0230186e4"
+  },
+  "source_digest": "c13c4a51c440a164c9fdeb200981d51edc1bd33e45990d19e186e4c0230186e4",
+  "sources": {
+    "README.md": {
+      "sha256": "c13c4a51c440a164c9fdeb200981d51edc1bd33e45990d19e186e4c0230186e4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nSet.Infinite {p : ℕ | Nat.Prime p ∧ ∃ n : ℕ, p = Nat.factorial n + 1 ∨ Nat.factorial n = p + 1}\n)\n",
+    "state": "preparing",
+    "target_digest": "f5ace75650cb636fef9ac764740e213f6fefa4caf438c77504ae78e1ab24010d"
+  },
+  "target_id": "proposition"
+}
