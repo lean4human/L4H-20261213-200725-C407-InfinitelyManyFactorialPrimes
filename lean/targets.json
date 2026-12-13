@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "f5ace75650cb636fef9ac764740e213f6fefa4caf438c77504ae78e1ab24010d",
-      "source": {
-        "revision": "9c37ef959fa97e481752396048908248f621f823",
-        "path": "README.md",
-        "sha256": "c13c4a51c440a164c9fdeb200981d51edc1bd33e45990d19e186e4c0230186e4",
-        "authors": [
-          "Derek Steinkamp"
-        ],
-        "locator": "Formal Conjectures issue 4754, section “What is the conjecture,” especially the paragraph specifying the combined conjecture. The companion Lean module records the definition and the infinitude statement.",
-        "prior_credit": "Derek Steinkamp stated the combined question in the source issue and formalized the target. Wikipedia had already recorded the combined conjecture. The first proposer and proposal year are unknown. Harvey Dubner gave a heuristic for the plus form. Chris K. Caldwell and Yves Gallot extended the finite searches and gave heuristic estimates. Apoloniusz Tyszka gave conditional implications for the individual forms."
-      },
       "reading": {
         "en": {
           "statement": "Are there infinitely many distinct primes $p$ such that $p=n!+1$ or $p=n!-1$ for some nonnegative integer $n$?",
@@ -35,7 +23,43 @@
           "title": "阶乘素数是否有无穷多个",
           "value": "形式化给出阶乘素数的精确定义，并把两种形式纳入同一集合。证明将确立存在无穷多个不同的值，否证将确立该集合有限。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "零和一的阶乘都等于一，加一都得到素数二，集合只计一次。减一候选在这两个指标处都是零，由素性排除。指标二的减一候选是一，也被排除。两种语言都明写零的阶乘。",
+        "correspondence": {
+          "conclusion": "整个自然数集合由满足条件的素数值组成，`Set.Infinite` 断言该集合无穷。证明这一闭合命题回答有无穷多个，证明其否定回答该集合有限。",
+          "correspondence": "展开上游 `IsFactorialPrime` 后，`p.Prime` 与 `Nat.Prime p` 是同一谓词，`n.factorial` 与 `Nat.factorial n` 是同一函数。其余绑定、算式、合取、析取和集合无穷性逐项相同。中英文题面都让每个计入的素数各有一个非负指标见证。",
+          "definitions": "在自然数上使用 Mathlib 的 `Nat.Prime` 和 `Nat.factorial`。原声明的 `IsFactorialPrime p` 展开为素性与一个自然数阶乘见证的合取。对两个符号使用析取，减一支写成阶乘等于素数加一。",
+          "hypotheses": "素性和阶乘关系是集合成员条件。见证指标可以是任意自然数。原题和冻结命题都没有外部猜想、额外变量、固定指标或搜索上界作为前提。",
+          "reviewer": "site-review-xMQ-f-kV6wfpqD3AyQIiPnfT12OgDck8ypaLKLuho-g",
+          "scope": "肯定方向可由任一分支的无穷性推出，也可直接证明并集无穷。否定方向等价于两支分别有限，因为有限集的并集有限，有限集的子集有限。单支有限、有限搜索、个别素数以及条件性蕴涵均无法单独判定完整原问。",
+          "source_statement": "Formal Conjectures 第 4754 号议题在“What is the conjecture”一节定义阶乘素数，并明确提出两种形式合计的无穷性。固定上游第 35 至 53 行给出同一成员条件与 `infinitely_many_factorial_primes` 声明。题库条目 1103-028 固定到该文件。"
+        },
+        "dependencies": "冻结文件直接导入 Mathlib 并定义一个闭合 `Prop`。原题的上游声明用于比对，候选定义未调用带 `sorry` 的上游猜想，也没有调用文献中的条件性假设。",
+        "domains": "被计数的值和见证指标都在自然数中。正整数的学术定义移到自然数上由 `Nat.Prime` 自动给出大于一的限制。见证允许零。",
+        "evidence": {
+          "audit_sha256": "29efd1d276411e36cf596309e9fb70625d3a0bcb6a7a1ba2ff537f7fb59f9831",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f32321c8b66754be0165c503748386ecccbdd57da449ed90e74143125a57e516"
+        },
+        "nonvacuity": "上游第 39 至 47 行给出两个实际成员。三的阶乘加一得到七，四的阶乘减一得到二十三。自然数中的素性和有限例子只能表明成员条件确有实例。",
+        "preparer": "site-publication-9c37ef959fa97e481752396048908248f621f823",
+        "reviewer": "site-review-xMQ-f-kV6wfpqD3AyQIiPnfT12OgDck8ypaLKLuho-g",
+        "source_sha256": "c13c4a51c440a164c9fdeb200981d51edc1bd33e45990d19e186e4c0230186e4",
+        "target_digest": "f5ace75650cb636fef9ac764740e213f6fefa4caf438c77504ae78e1ab24010d"
+      },
+      "source": {
+        "authors": [
+          "Derek Steinkamp"
+        ],
+        "locator": "Formal Conjectures issue 4754, section “What is the conjecture,” especially the paragraph specifying the combined conjecture. The companion Lean module records the definition and the infinitude statement.",
+        "path": "README.md",
+        "prior_credit": "Derek Steinkamp stated the combined question in the source issue and formalized the target. Wikipedia had already recorded the combined conjecture. The first proposer and proposal year are unknown. Harvey Dubner gave a heuristic for the plus form. Chris K. Caldwell and Yves Gallot extended the finite searches and gave heuristic estimates. Apoloniusz Tyszka gave conditional implications for the individual forms.",
+        "revision": "9c37ef959fa97e481752396048908248f621f823",
+        "sha256": "c13c4a51c440a164c9fdeb200981d51edc1bd33e45990d19e186e4c0230186e4"
+      },
+      "state": "ready",
+      "target_digest": "f5ace75650cb636fef9ac764740e213f6fefa4caf438c77504ae78e1ab24010d"
     }
   }
 }
